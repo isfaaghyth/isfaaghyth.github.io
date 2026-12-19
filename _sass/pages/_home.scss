@@ -7,12 +7,16 @@
 }
 
 .hero-avatar {
-  width: 88px;
-  height: 88px;
-  margin-bottom: var(--space-2);
-  border-radius: var(--radius-lg);
-  object-fit: cover;
-  border: 1px solid var(--color-border);
+  width: 120px;
+  height: 120px;
+  // Pull the name up into the faded-out bottom of the photo
+  margin-bottom: calc(var(--space-2) * -1);
+  // Transparent cut-out portrait: blends into the page background.
+  object-fit: contain;
+  object-position: bottom;
+  // Fade the cropped bottom edge into the page, in either theme
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
 }
 
 .hero-name {

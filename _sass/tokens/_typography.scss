@@ -1,7 +1,7 @@
 // Editorial pairing: serif headings, sans body, mono labels & code.
 // One size per role — reuse these, never ad-hoc values.
 :root {
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-sans); // was "Source Serif 4", Georgia, "Times New Roman", serif
   --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -22,8 +22,8 @@
   --leading-snug: 1.45;
   --leading-body: 1.7;
 
-  --tracking-serif: -0.005em;
-  --tracking-title: -0.012em;
+  --tracking-serif: -0.011em; // was -0.005em (Source Serif 4)
+  --tracking-title: -0.022em; // was -0.012em (Source Serif 4)
   --tracking-body: -0.006em;
   --tracking-label: 0.14em;
   --measure: 68ch;

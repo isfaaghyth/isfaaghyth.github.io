@@ -3,7 +3,7 @@ items:
 - title: home
   url: "/"
   external: false
-- title: blog
+- title: post
   url: "/blog/"
   external: false
 - title: project

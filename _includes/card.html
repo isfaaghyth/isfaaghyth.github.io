@@ -1,8 +1,20 @@
 {%- comment -%}
   Thumbnail card used by Slides (home) and Projects.
-  Params: item (url, thumbnail, thumbnail_local, icon), title, meta.
+  Params: item (url, thumbnail, thumbnail_local, icon, badge, badge_from,
+  badge_until), title, meta.
+  The badge shows only between badge_from and badge_until (YYYY-MM-DD,
+  inclusive, Asia/Jakarta). Expired badges are dropped at build time;
+  main.js hides/shows the rest on the visitor's clock, so no rebuild is needed.
 {%- endcomment -%}
 {%- assign item = include.item -%}
+{%- assign badge_from = item.badge_from | date: "%Y-%m-%d" | default: "" -%}
+{%- assign badge_until = item.badge_until | date: "%Y-%m-%d" | default: "" -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign show_badge = false -%}
+{%- if item.badge and item.badge != "" -%}
+  {%- assign show_badge = true -%}
+  {%- if badge_until != "" and badge_until < today -%}{%- assign show_badge = false -%}{%- endif -%}
+{%- endif -%}
 {%- assign thumb = item.thumbnail_local | default: item.thumbnail -%}
 {%- if item.url -%}<a class="slide-card" href="{{ item.url }}" target="_blank" rel="noopener">{%- else -%}<div class="slide-card">{%- endif -%}
   <div class="slide-thumb{% unless thumb %} is-empty{% endunless %}">
@@ -18,6 +30,9 @@
       {%- if item.icon -%}<img class="slide-icon" src="{{ item.icon }}" alt="" width="18" height="18" loading="lazy" />{%- endif -%}
       {{ include.title }}
     </span>
+    {%- if show_badge -%}
+    <span class="slide-badge"{% if badge_from != "" %} data-from="{{ badge_from }}"{% if badge_from > today %} hidden{% endif %}{% endif %}{% if badge_until != "" %} data-until="{{ badge_until }}"{% endif %}>{{ item.badge }}</span>
+    {%- endif -%}
     {%- if include.meta and include.meta != "" -%}<span class="slide-meta">{{ include.meta }}</span>{%- endif -%}
   </div>
 {%- if item.url -%}</a>{%- else -%}</div>{%- endif -%}

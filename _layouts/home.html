@@ -43,8 +43,8 @@ home: true
   <div class="section-head"><h2 id="experience" class="section-title">{{ home.experience_title | default: "Experience" }}</h2></div>
   {%- assign profile = site.data.profile -%}
   <div class="ghost experience">
-    {%- if profile.bio and profile.bio != "" -%}<p class="experience-summary">{{ profile.bio }}</p>{%- endif -%}
     <p class="experience-summary">{{ summary }}</p>
+    {%- if profile.bio and profile.bio != "" -%}<p class="experience-summary">{{ profile.bio }}</p>{%- endif -%}
     {%- if profile.bio_links and profile.bio_links.size > 0 -%}
     <p class="experience-summary">
       {%- for l in profile.bio_links %}

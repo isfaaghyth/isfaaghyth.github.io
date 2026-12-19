@@ -1,11 +1,12 @@
 name: Muh Isfhani Ghiath
-hero_title: I'm Isfa
-greeting: "👋🏼"
+hero_title: Hi, I'm Isfa (Ippang)
+greeting: "🤝"
 brand_emoji: "🪴"
 username: isfhaani
-tagline: Android Google Experts · Mobile Architect
-avatar: /assets/img/isfa.jpg
-bio: ""
+tagline: Mobile Architect · GDE Android
+avatar: /assets/img/isfa-cutout.png
+bio: >-
+  I spend most of my time building mobile apps with Kotlin and Kotlin Multiplatform, with a focus on architecture and app performance. Lately, I've been diving deeper into agentic LLM orchestration.
 bio_links:
   - prefix: Find my repositories at
     icon: github

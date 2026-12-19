@@ -13,6 +13,14 @@
     });
   }
 
+  // Time-boxed card badges: data-from / data-until are inclusive Jakarta dates
+  const day = (d, end) => Date.parse(`${d}T${end ? "23:59:59.999" : "00:00:00"}+07:00`);
+  const now = Date.now();
+  document.querySelectorAll(".slide-badge[data-from], .slide-badge[data-until]").forEach((el) => {
+    const { from, until } = el.dataset;
+    el.hidden = (from && now < day(from, false)) || (until && now > day(until, true));
+  });
+
   // Close the mobile menu after picking a link
   const menuTrigger = document.getElementById("menu-trigger");
   if (menuTrigger) {

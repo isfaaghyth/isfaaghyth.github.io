@@ -2,7 +2,7 @@
 intro: ""
 experience_title: Experience
 experience_summary: >-
-  Senior software engineer with 12+ years of experience in different tools and platforms and has led teams across [[ByteDance]], [[Tokopedia]], [[Gojek]], and [[dailyfriend.ai]] — from ByteDance's Browse Foundation team and Tokopedia's Homepage, Recommendation & Discovery and Media Platform, to Gojek's Driver Excellence team and founding engineering at dailyfriend.ai. Currently hyperscale bookkeeping apps for MSME across Indonesia.
+  Senior software engineer with 12+ years of experience in different tools and platforms and has led teams across [[ByteDance]], [[Tokopedia]], [[Gojek]], and [[dailyfriend.ai]] — from ByteDance's Browse Foundation team and Tokopedia's Homepage, Recommendation & Discovery and Media Platform, to Gojek's Driver Excellence team and founding engineering at dailyfriend.ai. Currently hyperscale [[BukuWarung]] bookkeeping apps for MSME across Indonesia.
 experience_link_label: More on LinkedIn
 experience_link_url: https://www.linkedin.com/in/isfaaghyth/
 experience:
@@ -18,6 +18,9 @@ experience:
 - organization: dailyfriend.ai
   url: https://dailyfriend.ai/
   logo: /assets/img/logos/dailyfriend.jpg
+- organization: BukuWarung
+  url: https://www.bukuwarung.com/
+  logo: /assets/img/logos/bukuwarung.png
 news_title: News
 slides_title: Slides
 news:
@@ -34,6 +37,16 @@ news:
   subtitle: STT Nurul Fikri
   url: https://beta.nurulfikri.ac.id/index.php/en/artikel/item/1758-muh-isfhani-ghiyath-jangan-pernah-puas-dengan-apa-yang-telah-dicapai
 slides:
+- title: Unlock Agentic Capabilities with ML Kit GenAI
+  badge: Now presenting
+  badge_until: "2026-12-19"
+  icon: "/assets/img/android.png"
+  url: https://talks.isfa.dev/2026-mlkit-genai-agentic.html
+  thumbnail: "/assets/img/slides/2026-mlkit-genai-agentic.png"
+- title: Architecting an Agentic Workflow for Mobile Development
+  icon: "/assets/img/android.png"
+  url: https://talks.isfa.dev/2026-agentic-workflow.html
+  thumbnail: "/assets/img/slides/2026-agentic-workflow.png"
 - title: Vibe your Android App into KMP
   event: Build with AI - GDG Bogor & GDG Makassar
   icon: https://kotlinlang.org/images/multiplatform/hero/logo.svg

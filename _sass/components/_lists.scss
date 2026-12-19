@@ -1,5 +1,5 @@
 .section {
-  margin-top: var(--space-8);
+  margin-top: var(--space-7);
 }
 
 .section-head {
@@ -7,7 +7,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .section-title {
@@ -20,7 +20,7 @@
 }
 
 .year-heading {
-  margin: var(--space-7) 0 var(--space-3);
+  margin: var(--space-6) 0 var(--space-3);
   font-size: var(--text-item);
 }
 
@@ -71,33 +71,44 @@
 
 // Ghost container: outline only, no fill or dividers
 .ghost {
-  padding: var(--space-2) var(--space-5);
+  padding: var(--space-1) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
 
 div.ghost {
-  padding: var(--space-5);
+  padding: var(--space-4);
 }
 
 .ghost-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
 }
 
-.post-list--ghost {
-  border-top: 1px solid var(--color-border);
+// One outlined card per post (home, blog, tags)
+.post-list.post-list--ghost {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
 
   .post-list-item {
-    border-bottom: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition);
+
+    &:hover {
+      border-color: var(--color-accent);
+    }
   }
 
   .post-list-link {
-    padding: var(--space-3) 0;
+    padding: var(--space-3) var(--space-4);
   }
 }
 
@@ -105,14 +116,14 @@ div.ghost {
 .link-list {
   list-style: none;
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .link-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   color: var(--color-heading);
@@ -183,6 +194,46 @@ div.ghost {
     display: block;
     background: var(--color-surface-2);
   }
+}
+
+// Status chip under the card title, e.g. "Now presenting"
+.slide-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: var(--space-1);
+  padding: 0.3em 0.65em;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: slide-badge-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes slide-badge-pulse {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-badge::before { animation: none; }
 }
 
 // Shown behind the image while it loads, and on its own when missing/broken
@@ -361,10 +412,6 @@ div.ghost {
   .slide-card {
     text-decoration: none;
   }
-}
-
-.prose .post-list--ghost {
-  padding: var(--space-2) var(--space-5);
 }
 
 .prose .slide-card {
