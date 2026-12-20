@@ -3,16 +3,22 @@
 # page, /blog/ and search list both sources together.
 #
 # Each entry: title, url, date, emoticon, source ("blog" | "substack"),
-# external (true for Substack). The last good feed is kept in .cache/ so a
-# failed fetch (offline, Substack down) still lists the previous posts.
+# external (true for Substack).
+#
+# Substack answers 403 to GitHub Actions runners (any User-Agent), so when the
+# direct fetch fails the feed is read through rss2json.com instead. The last
+# good list is kept in .cache/substack/ (persisted in CI with actions/cache),
+# so if both fail the previous posts are still listed.
 require "fileutils"
+require "json"
 require "net/http"
 require "rexml/document"
 require "time"
 require "uri"
 
 module SubstackPosts
-  CACHE_FILE = ".cache/substack/feed.xml"
+  CACHE_FILE = ".cache/substack/posts.json"
+  PROXY = "https://api.rss2json.com/v1/api.json?rss_url="
 
   class Generator < Jekyll::Generator
     safe true
@@ -32,26 +38,44 @@ module SubstackPosts
       end
 
       feed_url = site.config.dig("substack", "feed").to_s
-      remote = feed_url.empty? ? [] : parse(load_feed(site, feed_url))
+      remote = feed_url.empty? ? [] : substack_posts(site, feed_url)
 
       site.data["all_posts"] = (local + remote).sort_by { |p| p["date"] }.reverse
     end
 
     private
 
-    def load_feed(site, url)
+    def substack_posts(site, url)
       cache = File.join(site.source, CACHE_FILE)
-      body = fetch(URI(url))
-      if body
+      items = from_rss(fetch(url)) || from_proxy(fetch(PROXY + URI.encode_www_form_component(url)))
+
+      if items
         FileUtils.mkdir_p(File.dirname(cache))
-        File.write(cache, body)
-        return body
+        File.write(cache, JSON.generate(items))
+      elsif File.exist?(cache)
+        Jekyll.logger.warn "Substack:", "feed unavailable, using cached posts"
+        items = JSON.parse(File.read(cache))
+      else
+        Jekyll.logger.warn "Substack:", "feed unavailable and no cache, skipping"
+        return []
       end
-      Jekyll.logger.warn "Substack:", "using cached feed" if File.exist?(cache)
-      File.exist?(cache) ? File.read(cache) : nil
+
+      Jekyll.logger.info "Substack:", "#{items.size} posts"
+      items.map do |i|
+        {
+          "title" => i["title"],
+          "url" => i["url"],
+          "date" => Time.parse(i["date"]).localtime,
+          "emoticon" => nil,
+          "tags" => [],
+          "source" => "substack",
+          "external" => true,
+        }
+      end
     end
 
-    def fetch(uri, redirects = 5)
+    def fetch(url, redirects = 5)
+      uri = URI(url)
       redirects.times do
         res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https",
                               open_timeout: 10, read_timeout: 30) do |http|
@@ -59,7 +83,7 @@ module SubstackPosts
         end
         return res.body if res.is_a?(Net::HTTPSuccess)
         unless res.is_a?(Net::HTTPRedirection)
-          Jekyll.logger.warn "Substack:", "feed returned #{res.code}"
+          Jekyll.logger.warn "Substack:", "#{uri.host} returned #{res.code}"
           return nil
         end
 
@@ -67,33 +91,47 @@ module SubstackPosts
       end
       nil
     rescue StandardError => e
-      Jekyll.logger.warn "Substack:", "feed fetch failed (#{e.class}: #{e.message})"
+      Jekyll.logger.warn "Substack:", "#{uri&.host} fetch failed (#{e.class}: #{e.message})"
       nil
     end
 
-    def parse(xml)
-      return [] if xml.to_s.empty?
+    # RSS XML -> [{title, url, date}] or nil.
+    def from_rss(xml)
+      return nil if xml.to_s.empty?
 
       doc = REXML::Document.new(xml)
-      REXML::XPath.match(doc, "//channel/item").filter_map do |item|
-        title = item.elements["title"]&.text.to_s.strip
-        link = item.elements["link"]&.text.to_s.strip
-        date = item.elements["pubDate"]&.text
-        next if title.empty? || link.empty? || date.nil?
-
-        {
-          "title" => title,
-          "url" => link,
-          "date" => Time.parse(date).localtime,
-          "emoticon" => nil,
-          "tags" => [],
-          "source" => "substack",
-          "external" => true,
-        }
+      items = REXML::XPath.match(doc, "//channel/item").map do |item|
+        entry(item.elements["title"]&.text, item.elements["link"]&.text, item.elements["pubDate"]&.text)
       end
+      items.compact
     rescue StandardError => e
       Jekyll.logger.warn "Substack:", "feed parse failed (#{e.class}: #{e.message})"
-      []
+      nil
+    end
+
+    # rss2json response -> [{title, url, date}] or nil. Its pubDate is UTC
+    # without a zone ("2026-12-19 08:10:29").
+    def from_proxy(json)
+      return nil if json.to_s.empty?
+
+      data = JSON.parse(json)
+      return nil unless data["status"] == "ok"
+
+      Array(data["items"]).map do |item|
+        date = item["pubDate"].to_s
+        entry(item["title"], item["link"], date.empty? ? nil : "#{date} UTC")
+      end.compact
+    rescue StandardError => e
+      Jekyll.logger.warn "Substack:", "proxy parse failed (#{e.class}: #{e.message})"
+      nil
+    end
+
+    def entry(title, link, date)
+      title = title.to_s.strip
+      link = link.to_s.strip
+      return nil if title.empty? || link.empty? || date.nil?
+
+      { "title" => title, "url" => link, "date" => Time.parse(date).utc.iso8601 }
     end
   end
 end

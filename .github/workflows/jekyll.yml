@@ -68,6 +68,14 @@ jobs:
           key: slide-thumbs-${{ hashFiles('_data/home.yml', '_data/projects.yml') }}
           restore-keys: slide-thumbs-
 
+      # Last good Substack post list, used if the feed can't be fetched.
+      - name: Cache Substack posts
+        uses: actions/cache@v4
+        with:
+          path: .cache/substack
+          key: substack-${{ github.run_id }}
+          restore-keys: substack-
+
       - name: Build Jekyll
         run: bundle exec jekyll build
 
