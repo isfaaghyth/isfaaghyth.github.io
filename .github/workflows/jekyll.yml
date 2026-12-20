@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild daily so new Substack posts appear without a push.
+  schedule:
+    - cron: "0 23 * * *" # 06:00 Asia/Jakarta
 
 permissions:
   contents: read

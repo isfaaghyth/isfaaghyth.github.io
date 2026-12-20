@@ -5,20 +5,15 @@ home: true
 {%- assign home = site.data.home -%}
 {% include author.html intro=home.intro %}
 
-{%- if site.posts.size > 0 -%}
+{%- if site.data.all_posts.size > 0 -%}
 <section class="section" aria-labelledby="latest-posts">
   <div class="section-head">
     <h2 id="latest-posts" class="section-title">Latest posts</h2>
     <a class="section-more" href="/blog/">All posts →</a>
   </div>
   <ul class="post-list post-list--ghost ghost">
-    {%- for post in site.posts limit: 3 -%}
-    <li class="post-list-item">
-      <a class="post-list-link" href="{{ post.url }}">
-        <span class="post-list-title">{% if post.emoticon %}<span class="emoticon">{{ post.emoticon }}</span>{% endif %}{{ post.title | escape }}</span>
-        <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
-      </a>
-    </li>
+    {%- for post in site.data.all_posts limit: 3 -%}
+    {% include post-item.html post=post date_format="%b %d, %Y" %}
     {%- endfor -%}
   </ul>
 </section>

@@ -1,0 +1,11 @@
+{%- comment -%}
+  One row in a post list. Params: post (entry from site.data.all_posts),
+  date_format. Substack posts open in a new tab and carry a small label.
+{%- endcomment -%}
+{%- assign post = include.post -%}
+<li class="post-list-item">
+  <a class="post-list-link" href="{{ post.url }}"{% if post.external %} target="_blank" rel="noopener"{% endif %}>
+    <span class="post-list-title">{% if post.source == "substack" %}<span class="emoticon source-icon source-icon--substack" title="Published on Substack">{% include icon.html name="substack" px=15 %}</span>{% elsif post.emoticon %}<span class="emoticon">{{ post.emoticon }}</span>{% endif %}{{ post.title | escape }}{% if post.source == "substack" %}<span class="post-source">Substack ↗</span>{% endif %}</span>
+    <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: include.date_format }}</time>
+  </a>
+</li>

@@ -56,6 +56,10 @@ jekyll_compose:
     tags: []
     description:
 
+# External post source, merged with local posts (see _plugins/substack_posts.rb)
+substack:
+  feed: https://isfhani.substack.com/feed
+
 # Homepage limit posts
 number_of_posts: 5
 

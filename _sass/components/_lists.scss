@@ -452,3 +452,25 @@ div.ghost {
 .slide-grid > li[hidden] {
   display: none;
 }
+
+// Source label for posts hosted elsewhere (Substack)
+.post-source {
+  @extend %label;
+  margin-left: var(--space-2);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+// Brand mark shown in the emoticon slot for Substack posts
+.source-icon {
+  display: inline-flex;
+  vertical-align: -0.1em;
+
+  .icon {
+    display: block;
+  }
+}
+
+.source-icon--substack {
+  color: #ff6719;
+}
